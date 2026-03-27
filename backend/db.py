@@ -1,13 +1,13 @@
 import pymysql
 from config import Config
 
-def get_connection():
+def get_db_connection():
     connection = pymysql.connect(
-        host=Config.MYSQL_HOST,
-        user=Config.MYSQL_USER,
-        password=Config.MYSQL_PASSWORD,
-        database=Config.MYSQL_DB,
+        host=Config.DB_HOST,
+        user=Config.DB_USER,
+        password=Config.DB_PASSWORD,
+        database=Config.DB_NAME,
         cursorclass=pymysql.cursors.DictCursor
     )
-    
+
     return connection
